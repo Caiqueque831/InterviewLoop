@@ -1,0 +1,29 @@
+name: Verify public Demo
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-public-demo.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-public-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      DEMO_ORIGIN: https://interviewloop.caiqueque831-gallery.workers.dev
+    steps:
+      - name: Check public pages and AI service status
+        shell: bash
+        run: |
+          set -euo pipefail
+          for route in / /demo /profile /prepare /mock /review /insights /settings; do
+            output="$RUNNER_TEMP/interviewloop-page"
+            code=$(curl --silent --show-error --max-time 15 --output "$output" --write-out '%{http_code}' "$DEMO_ORIGIN$route")
+            printf '%s %s\n' "$code" "$route"
+            test "$code" = 200
+            grep -qi '<title>.*InterviewLoop' "$output"
+          done
+          curl --fail-with-body --silent --show-error --max-time 15 "$DEMO_ORIGIN/api/ai/status" | jq -e 'type == "object" and .configured == false'
