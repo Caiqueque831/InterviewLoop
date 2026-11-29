@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { preferredReviewVersion, localizedReviewVersion } from './review-version'
 import { ChevronLeft, ChevronRight, FileUp, Layers3 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from 'react'
@@ -359,7 +360,7 @@ function Preparation({ interview, data, save, aiAvailable = true, onOpenJobDescr
         const included = interview.prep.some(question => question.sourceIds.includes(item.id))
         return <article key={item.id} className="experience">
           <h3>{item.questionTranslations?.[language] ?? item.question}</h3>
-          <a href={reviewLink(interviewId, item.id)}>{t('查看复盘原始记录 / View original review')}</a>
+          <a href={routeHref(reviewLink(interviewId, item.id))}>{t('查看复盘原始记录 / View original review')}</a>
           {(answer?.text || item.answer) && <details><summary>{t('上次的回答 / Previous answer')}</summary>
             <p className="preserve">{answer?.text || item.answer}</p></details>}
           {actions.map(task => <p key={task.id}>{task.translations?.[language] ?? task.text}</p>)}
@@ -386,15 +387,15 @@ function Preparation({ interview, data, save, aiAvailable = true, onOpenJobDescr
         </label>}
         {sampleMode && <p className="meta">{t('示例参考 · 无需 API Key / Example · No API key needed')}</p>}
         {examples && !sampleMode && aiAvailable && <p className="meta">{t('点击生成后，已连接的模型会使用当前选中的材料。 / Generating will send the selected materials to your connected model.')}</p>}
-        {active === 'intro' && !resume && <a className="next-step-action" href="/profile#resume" onClick={openProfile}>
+        {active === 'intro' && !resume && <a className="next-step-action" href={routeHref('/profile#resume')} onClick={openProfile}>
           <FileUp size={17} aria-hidden="true"/>{t('前往个人档案导入简历 / Import your résumé in Profile')}
         </a>}
         {active === 'cases' && <>
           {!eligibleStories.length && (resume
-            ? <a className="next-step-action" href="/profile#experiences" onClick={openProfile}>
+            ? <a className="next-step-action" href={routeHref('/profile#experiences')} onClick={openProfile}>
                 <Layers3 size={17} aria-hidden="true"/>{t(capability ? '去个人档案补充匹配这项能力的经历 / Add a story for this skill in Profile' : '为这个岗位生成经历逐字稿 / Draft stories for this role')}
               </a>
-            : <a className="next-step-action" href="/profile#resume" onClick={openProfile}>
+            : <a className="next-step-action" href={routeHref('/profile#resume')} onClick={openProfile}>
                 <FileUp size={17} aria-hidden="true"/>{t('前往个人档案导入简历 / Import your résumé in Profile')}
               </a>)}
           {caseMaterials.length > 0 && <label>{t('本次出题素材 / Material for the next question')}<select value={selectedBehavior?.answer.id ?? ''}
@@ -404,7 +405,7 @@ function Preparation({ interview, data, save, aiAvailable = true, onOpenJobDescr
               <option key={answer.id} value={answer.id}>{answer.sample ? behavioralQuestions([], language).find(row => row.id === answer.id)?.question ?? answer.question : answer.question}</option>)}</optgroup>
           </select></label>}
           {eligibleStories.length === 1 && <p className="prep-story-source"><span>{t('本次案例 / Selected story')}</span>
-            <a href={externalSources.has(eligibleStories[0].id) ? '/profile#behavioral-questions' : '/profile#experience-' + eligibleStories[0].id}>{eligibleStories[0].translations?.[language]?.title ?? eligibleStories[0].title}</a></p>}
+            <a href={routeHref(externalSources.has(eligibleStories[0].id) ? '/profile#behavioral-questions' : '/profile#experience-' + eligibleStories[0].id)}>{eligibleStories[0].translations?.[language]?.title ?? eligibleStories[0].title}</a></p>}
           {eligibleStories.length > 1 && <fieldset className="prep-story-picker">
             <legend>{t('选择经历 / Choose stories')}</legend>
             <p className="meta">{t(teachingMaterials && template ? '留空时使用示例经历。 / Leave blank to use the example stories.' : selectedCases.length ? [`将为勾选的 ${selectedCases.length} 段经历出题。`, `Questions will use the ${selectedCases.length} selected stories.`] : '可在下方浏览全部逐字稿。直接生成时只深挖第一段，也可以勾选指定经历。 / Browse all scripts below. Generate for the first story, or select the ones you want.')}</p>
@@ -416,7 +417,7 @@ function Preparation({ interview, data, save, aiAvailable = true, onOpenJobDescr
             })}</div>
           </fieldset>}
         </>}
-        {!hasJD && <a className="next-step-action" href="/profile#edit-target-role" onClick={openProfile}>{t('补充职位描述后按岗位出题 / Add a job description for role-specific questions')}</a>}
+        {!hasJD && <a className="next-step-action" href={routeHref('/profile#edit-target-role')} onClick={openProfile}>{t('补充职位描述后按岗位出题 / Add a job description for role-specific questions')}</a>}
         <div className="actions deck-actions">
           {draft ? <button type="button" className="primary" disabled={editing} onClick={() => void accept(draft)}>
               {t('加入准备题库 / Add to question bank')}</button>
@@ -468,7 +469,7 @@ function Preparation({ interview, data, save, aiAvailable = true, onOpenJobDescr
             </details>
           </details>)}
         </section>}
-        {!canGenerate && <a className="button" href="/settings">{t('配置 AI 辅助起草 / Set up AI drafting')}</a>}
+        {!canGenerate && <a className="button" href={routeHref('/settings')}>{t('配置 AI 辅助起草 / Set up AI drafting')}</a>}
         {item && <div className="question-reader">
           <div className="question-reader-header">
             <span className={'question-state' + (draft ? ' pending' : '')}>{draft ? t('待加入题库 / Draft') : t('已在题库 / In your bank')}</span>

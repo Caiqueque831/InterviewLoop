@@ -1,3 +1,4 @@
+import { isPagesBuild, routeHref } from './site'
 import { connectionChanged, connectionStorage } from './ai-connection'
 import { BarChart3, BookOpen, ClipboardCheck, Mic, FileText, LayoutDashboard, Menu, Settings, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
@@ -42,6 +43,7 @@ export function useServiceStatus() {
 
 export function useServiceLabel(status: ReturnType<typeof useServiceStatus>) {
   const t = useTranslation()
+  if (isPagesBuild) return t('课堂版 · 预置示例 / Classroom edition · Preset examples')
   return !status ? t('正在检查 AI / Checking AI') : status.local
     ? status.ready ? t('本地 AI 就绪 / Local AI ready') : t('本地 AI 未就绪 / Local AI not ready')
     : status.configured ? t('AI 已配置 / AI configured') : t('AI 未配置 / AI not configured')
@@ -78,13 +80,13 @@ export function Navigation({ base, menu, setMenu, navigate, language, changeLang
           aria-expanded={menu} aria-controls="navigation" onClick={() => setMenu(!menu)}>
           {menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-        <a className="brand" href="/" aria-label="InterviewLoop" onClick={event => follow(event, '/')}>
+        <a className="brand" href={routeHref('/')} aria-label="InterviewLoop" onClick={event => follow(event, '/')}>
           <span className="brand-mark" aria-hidden="true" /><span className="brand-name">Interview<i>Loop</i></span>
         </a>
       </div>
       <div className={'sidebar' + (menu ? ' is-open' : '')}>
         <nav id="navigation" aria-label={t('主导航 / Main navigation')}>
-          {routes.filter(([path]) => path !== '/settings').map(([path, zh, en, Icon]) => <a key={path} href={destinations[path] ?? path} aria-current={base === path ? 'page' : undefined}
+          {routes.filter(([path]) => path !== '/settings').map(([path, zh, en, Icon]) => <a key={path} href={routeHref(destinations[path] ?? path)} aria-current={base === path ? 'page' : undefined}
             onClick={event => follow(event, destinations[path] ?? path)}><Icon aria-hidden="true" /><span>{t([zh, en])}</span></a>)}
         </nav>
       </div>
@@ -95,7 +97,7 @@ export function Navigation({ base, menu, setMenu, navigate, language, changeLang
           <button type="button" lang="en" aria-pressed={language === 'en'} disabled={busy}
             onClick={() => changeLanguage('en')}>English</button>
         </div>
-        <a className="settings-shortcut" aria-current={base === '/settings' ? 'page' : undefined} href="/settings" onClick={event => follow(event, '/settings')}
+        <a className="settings-shortcut" aria-current={base === '/settings' ? 'page' : undefined} href={routeHref('/settings')} onClick={event => follow(event, '/settings')}
           aria-label={t('设置 / Settings')} title={t('设置 / Settings')}>
           <Settings size={16} aria-hidden="true" /><span className="settings-shortcut-label">{t('设置 / Settings')}</span><span className="companion-shortcut"><CompanionPortrait gender={gender} /></span>
         </a>

@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { Pause, Play, Square, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { aiError, aiRequest } from './ai'
@@ -137,6 +138,6 @@ export function QuestionReader({ text, language, gender, voiceURI, cloud, disabl
             {t(state === 'playing' ? '暂停朗读 / Pause playback' : '继续朗读 / Resume playback')}</button>}
           <button type="button" onClick={stop}><Square size={16}/>{t('停止朗读 / Stop playback')}</button></>}
     </div>
-    {notice && <p className="meta" role="status">{t(notice)} <a href="/settings#companion-settings">{t('搭子设置 / Buddy settings')}</a></p>}
+    {notice && <p className="meta" role="status">{t(notice)} <a href={routeHref('/settings#companion-settings')}>{t('搭子设置 / Buddy settings')}</a></p>}
   </div>
 }

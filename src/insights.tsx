@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { useMemo, useState } from 'react'
 import './insight-charts.css'
@@ -84,7 +85,7 @@ export function Insights({ data, save }: { data: LocalData; save: Save }) {
           </div>
         </> : <div className="insight-no-chart">
           <p>{t('为一道回答获取 AI 评分，或在复盘中记录下次练习。 / Score an answer with AI or record a next practice in a review.')}</p>
-          <a href={example ? resumeDestination(true, 'review', data.interviews, data.profile.targetInterviewId) : '/review'}>{t('打开面试复盘 / Open interview review')}</a>
+          <a href={routeHref(example ? resumeDestination(true, 'review', data.interviews, data.profile.targetInterviewId) : '/review')}>{t('打开面试复盘 / Open interview review')}</a>
         </div>}
         {strengths.length > 0 && <section className="insight-strengths" aria-labelledby="strong-answers">
           <h2 id="strong-answers">{t('值得复用的回答 / Answers worth reusing')}</h2>
@@ -97,7 +98,7 @@ export function Insights({ data, save }: { data: LocalData; save: Save }) {
               {feedback?.strength && <p>{feedback.strength}</p>}
               <details><summary>{t('回看当时怎么答 / Read the original answer')}</summary>
                 <blockquote>{item.answer}</blockquote>
-                <a href={reviewLink(interview.id,item.id)}>{t('查看这道题的复盘 / Open question review')}</a>
+                <a href={routeHref(reviewLink(interview.id,item.id))}>{t('查看这道题的复盘 / Open question review')}</a>
               </details>
             </article>
           })}
@@ -154,7 +155,7 @@ export function Insights({ data, save }: { data: LocalData; save: Save }) {
               </form> : <button type="button" onClick={() => setEvidenceEditor(task.id)}>{t('添加证据 / Add evidence')}</button>}
             </div>)}
             <div className="insight-task-controls">
-              {item && interview && <a className="button" href={reviewLink(interview.id, item.id)}>{t('查看原题 / Open question')}</a>}
+              {item && interview && <a className="button" href={routeHref(reviewLink(interview.id, item.id))}>{t('查看原题 / Open question')}</a>}
               <button onClick={() => void save(current => setPracticeDone(current, row.key, !row.done))}>
                 {row.done ? t('撤销完成 / Reopen') : t('标记完成 / Mark complete')}</button>
             </div>

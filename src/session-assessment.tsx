@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, MessageCircleQuestion, Search } from 'lucide-react'
 import { aiError, aiRequest } from './ai'
@@ -90,7 +91,7 @@ export function InterviewAssessment({ interview, data, save, aiAvailable }: {int
           ? <button type="button" disabled={busy} className={shown ? undefined : 'primary'} onClick={generate}>
             {t(busy ? '正在整理整场判断… / Reviewing the interview…' : sample ? '保存示例判断 / Save sample assessment'
               : stored ? '更新整场判断 / Update assessment' : '生成整场判断 / Generate assessment')}</button>
-          : <a href="/settings">{t('连接 AI 生成整场判断 / Connect AI to generate an assessment')}</a>)}
+          : <a href={routeHref('/settings')}>{t('连接 AI 生成整场判断 / Connect AI to generate an assessment')}</a>)}
       </div>
     </div>
     {error && <p role="alert" className="notice error">{t(error)}</p>}

@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Layers3, Plus, Square } from 'lucide-react'
 import { aiError, aiRecipient, aiRequest, type ExtractedExperience } from './ai'
@@ -428,7 +429,7 @@ function LocalizedRolePractice({ data, target, source, save, available, checking
       })}</div>
         : checkingAI && !samplePortrait ? <p role="status">{t('正在检查 AI 连接… / Checking the AI connection…')}</p> : phase === 'portrait' ? <p role="status">{t('正在从职位描述提取关键能力… / Reading the role requirements…')}</p> :
         available || samplePortrait ? <button onClick={() => void portrait()}>{t('分析职位描述 / Analyze job description')}</button>
-          : <a href="/settings#ai-connection" className="button">{t('连接 AI，分析岗位 / Connect AI to analyze this role')}</a>}
+          : <a href={routeHref('/settings#ai-connection')} className="button">{t('连接 AI，分析岗位 / Connect AI to analyze this role')}</a>}
     </>
   const portraitPanel = study?.competencies.length ? <details className="profile-portrait portrait-overview" open={portraitOpen}
     onToggle={event => { if (event.target === event.currentTarget) setPortraitOpen(event.currentTarget.open) }}>
@@ -459,14 +460,14 @@ function LocalizedRolePractice({ data, target, source, save, available, checking
         {source && (available || samplePassage) && !unrelatedExample && <button className="primary" type="button"
           disabled={Boolean(phase) || !selection.hasSelection || complete || noEvidence} onClick={() => generateStories()}>{t(primaryLabel)}</button>}
         {source && checkingAI && !available && !samplePassage && !unrelatedExample && <span role="status">{t('正在检查 AI 连接… / Checking the AI connection…')}</span>}
-        {source && !checkingAI && !available && !samplePassage && !unrelatedExample && <a className="next-step-action" href="/settings#ai-connection">{t('连接 AI，生成面试素材 / Connect AI to generate interview materials')}</a>}
+        {source && !checkingAI && !available && !samplePassage && !unrelatedExample && <a className="next-step-action" href={routeHref('/settings#ai-connection')}>{t('连接 AI，生成面试素材 / Connect AI to generate interview materials')}</a>}
         {unrelatedExample && <a className="button" href={profileAddress('#resume')}>{t('为这个岗位选择个人简历 / Choose your own résumé for this role')}</a>}
         {!source && <a className="button" href={profileAddress('#resume')}>{t('导入简历，匹配项目经历 / Import résumé to match your projects')}</a>}
       </div>
       <div className="actions practice-interview-actions">
-        {targetInterview && experiences.length > 0 && <a className="button" href={'/interviews/' + encodeURIComponent(targetInterview.id) + '/prepare#' + projectCasesAnchor}>
+        {targetInterview && experiences.length > 0 && <a className="button" href={routeHref('/interviews/' + encodeURIComponent(targetInterview.id) + '/prepare#' + projectCasesAnchor)}>
           {t('用这些经历准备项目追问 / Prepare follow-ups with these stories')}</a>}
-        <a className="button" href="/?from=stories#create-interview"><Plus size={16} aria-hidden="true"/>{t('用此岗位新建面试 / Create an interview for this role')}</a>
+        <a className="button" href={routeHref('/?from=stories#create-interview')}><Plus size={16} aria-hidden="true"/>{t('用此岗位新建面试 / Create an interview for this role')}</a>
       </div>
     </div>
     {progressVisible && <div className="practice-generation-progress" data-running={Boolean(phase)}>

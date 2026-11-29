@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { BookOpen, ChevronDown, ClipboardCheck, Compass, FileText, Mic } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from './locale'
@@ -46,7 +47,7 @@ export function StudioGuide({ data, save }: { data: LocalData; save: Save }) {
         <nav className="guide-shortcuts" aria-label={t('新手引导 / Getting started')} onMouseLeave={() => setGoal('profile')}>
           {(Object.keys(goals) as Goal[]).map(key => {
             const { icon: Icon, label } = goals[key]
-            return <a key={key} href={destination(key)} data-preview={goal === key || undefined}
+            return <a key={key} href={routeHref(destination(key))} data-preview={goal === key || undefined}
               onMouseEnter={() => setGoal(key)} onFocus={() => setGoal(key)} onBlur={() => setGoal('profile')}>
               <Icon size={15} strokeWidth={1.7} aria-hidden="true"/>{t(label)}
             </a>

@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { BriefcaseBusiness, FileUp } from 'lucide-react'
 import { setSampleMode } from './material-settings'
 import { ModelCheck } from './model-check'
@@ -151,10 +152,10 @@ export function ConnectionSettings({ language, status, onboarding = false }: { l
         {result.requestId && <> · {t('请求编号 / Request ID')} <code>{result.requestId}</code></>}</small>
     </div>}
     {showMaterialActions && <nav className="actions connection-materials" aria-label={t('准备个人面试材料 / Prepare your interview materials')}>
-      <a className="next-step-action" href="/profile#resume" onClick={usePersonalMaterials}><FileUp size={18} aria-hidden="true"/>{t('导入简历 / Import résumé')}</a>
-      <a className="next-step-action secondary-action" href="/profile#edit-target-role" onClick={usePersonalMaterials}><BriefcaseBusiness size={18} aria-hidden="true"/>{t('粘贴职位描述（JD） / Paste job description (JD)')}</a>
+      <a className="next-step-action" href={routeHref('/profile#resume')} onClick={usePersonalMaterials}><FileUp size={18} aria-hidden="true"/>{t('导入简历 / Import résumé')}</a>
+      <a className="next-step-action secondary-action" href={routeHref('/profile#edit-target-role')} onClick={usePersonalMaterials}><BriefcaseBusiness size={18} aria-hidden="true"/>{t('粘贴职位描述（JD） / Paste job description (JD)')}</a>
     </nav>}
     {showMaterialActions && <ModelCheck key={[provider, model, language, status?.configured].join('-')} language={language} />}
-    {onboarding && !showMaterialActions && <div className="actions"><a className="next-step-action secondary-action" href="/">{t('回到首次设置 / Back to first steps')}</a></div>}
+    {onboarding && !showMaterialActions && <div className="actions"><a className="next-step-action secondary-action" href={routeHref('/')}>{t('回到首次设置 / Back to first steps')}</a></div>}
   </section>
 }

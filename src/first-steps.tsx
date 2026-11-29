@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { BookOpen, BriefcaseBusiness, FileText, Mic, Pencil, Plus, Settings2 } from 'lucide-react'
@@ -26,7 +27,7 @@ export function FirstSteps({ data, available }: { data: LocalData; available: bo
     { title: t('开始第一场练习 / Start your first practice'), detail: t('用目标岗位练 5 道题，回看每道题的反馈。 / Practise five questions for your role, then review each answer.'), done: data.interviews.some(i => i.simulation), href: '/mock?from=guide' },
   ]
   return <div className="setup-steps">{steps.map((step,index)=>
-    <a href={step.href} key={step.href} className={step.done ? 'step-complete' : ''}>
+    <a href={routeHref(step.href)} key={step.href} className={step.done ? 'step-complete' : ''}>
       <span aria-hidden="true">{step.done ? '✓' : index+1}</span>
       <div><strong>{step.title}</strong><small>{step.detail}</small></div>
       <em>{step.done ? t('已完成 / Done') : '↗'}</em>
@@ -148,8 +149,8 @@ export function TargetRoleForm({ data, save, available, fragment, newRoleRequest
         : <p className="meta">{t('这个岗位还缺职位描述。粘贴招聘信息中的职责和要求后，就能按岗位准备经历。 / This role needs a job description. Add its responsibilities and requirements to prepare matching stories.')}</p>}
       {hasJD && <div className="actions target-role-actions">
         {needsStories && <a className="target-prepare" href={profileAddress('#experiences')}><BookOpen size={18} aria-hidden="true"/>{t('整理岗位匹配经历 / Prepare stories for this role')}</a>}
-        {chosen && <a className={needsStories ? undefined : 'target-prepare'} href={'/interviews/' + chosen.id + '/prepare'}><FileText size={18} aria-hidden="true"/>{t('准备这场面试 / Prepare for this interview')}</a>}
-        <a href={available || sample ? chosen ? '/mock?interview='+encodeURIComponent(chosen.id) : '/mock?from=guide' : '/settings?from=guide#ai-connection'}>
+        {chosen && <a className={needsStories ? undefined : 'target-prepare'} href={routeHref('/interviews/' + chosen.id + '/prepare')}><FileText size={18} aria-hidden="true"/>{t('准备这场面试 / Prepare for this interview')}</a>}
+        <a href={routeHref(available || sample ? chosen ? '/mock?interview='+encodeURIComponent(chosen.id) : '/mock?from=guide' : '/settings?from=guide#ai-connection')}>
           {available || sample ? <Mic size={18} aria-hidden="true"/> : <Settings2 size={18} aria-hidden="true"/>}
           {t(available || sample ? '用此岗位模拟面试 / Start a mock interview for this role' : '设置 AI 连接 / Set up AI connection')}</a>
         {sample && chosen && <button type="button" onClick={newTarget}>{t('另设目标岗位 / Set another target role')}</button>}

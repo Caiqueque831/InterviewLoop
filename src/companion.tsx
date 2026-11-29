@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react'
+import { assetHref, isPagesBuild } from './site'
 import { activeConnection } from './ai-connection'
 import { QuestionReader, languageVoices, selectDeviceVoice, useDeviceVoices } from './question-reader'
 import { useTranslation } from './locale'
@@ -7,8 +8,8 @@ import type { Save } from './prepare'
 import './companion.css'
 
 const companions = {
-  female: { label: '女生搭子 / Female companion', asset: '/art/studio-female.webp' },
-  male: { label: '男生搭子 / Male companion', asset: '/art/studio-male.webp' },
+  female: { label: '女生搭子 / Female companion', asset: assetHref('art/studio-female.webp') },
+  male: { label: '男生搭子 / Male companion', asset: assetHref('art/studio-male.webp') },
 } as const
 
 export function CompanionPortrait({ gender, className = '' }: { gender?: CompanionGender; className?: string }) {
@@ -17,7 +18,7 @@ export function CompanionPortrait({ gender, className = '' }: { gender?: Compani
   return <img className={'companion-portrait ' + className} src={companion.asset} alt={t(companion.label)} draggable={false} />
 }
 
-export function CompanionSettings({ data, save, cloud = activeConnection()?.provider === 'openai' }: { data: LocalData; save: Save; cloud?: boolean }) {
+export function CompanionSettings({ data, save, cloud = !isPagesBuild && activeConnection()?.provider === 'openai' }: { data: LocalData; save: Save; cloud?: boolean }) {
   const t = useTranslation()
   const selected = data.settings.companionGender === 'male' ? 'male' : 'female'
   const language = data.settings.reportLanguage

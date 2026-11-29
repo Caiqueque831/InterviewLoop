@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { Bookmark, ChevronDown } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -48,7 +49,7 @@ export function PreparationFavorites({ interviews, language, save }: {
           {answer && <details className="favorite-script"><summary>{t('查看回答 / Read answer')}</summary>
             <p className="preserve">{answer}</p></details>}
           <div className="actions">
-            <a className="favorite-source" href={'/interviews/' + interview.id + '/prepare#' + prepAnchor(item.id)}>{t('回到原题 / Open original question')} ↗</a>
+            <a className="favorite-source" href={routeHref('/interviews/' + interview.id + '/prepare#' + prepAnchor(item.id))}>{t('回到原题 / Open original question')} ↗</a>
             <button className="favorite-remove" type="button" onClick={() => void save(current => ({
               ...current, interviews: current.interviews.map(record => record.id === interview.id ? {
                 ...record, prep: record.prep.map(row => row.id === item.id ? { ...row, favorite: false } : row),

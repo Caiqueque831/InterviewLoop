@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Leaf, Pause, Play, X } from 'lucide-react'
 import { useTranslation } from './locale'
+import { assetHref } from './site'
 import './pause-button.css'
 
 const duration = 24
@@ -97,7 +98,7 @@ function BreakDialog({ finish }: { finish: () => void }) {
         <button type="button" className="pause-close" aria-label={t('关闭 / Close')} onClick={finish}><X aria-hidden="true" /></button>
       </header>
       <div className="pause-scene">
-        <img className="pause-art" src="/art/studio-pause.webp" alt={t('正在打盹的小猫 / A cat taking a nap')} />
+        <img className="pause-art" src={assetHref('art/studio-pause.webp')} alt={t('正在打盹的小猫 / A cat taking a nap')} />
         <div className="pause-clock">
           <div aria-hidden="true" className="pause-orbit"><i /><b /></div>
           <div aria-hidden="true" className="pause-pulse" />

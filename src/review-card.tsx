@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Columns2, Copy, Pencil, RefreshCw } from 'lucide-react'
 import { localizedReviewVersion, preferredReviewVersion } from './review-version'
@@ -241,7 +242,7 @@ export function ReviewCard({ item, number, interview, data, save, update, aiAvai
     {!reverse && item.confirmed && item.answer.trim() && !item.scores && (aiAvailable || preset
       ? <button className="primary" disabled={!!busy} onClick={() => generate('score')}>
         {preset ? t('查看示例评分 / View sample scores') : t('获取 AI 评分 / Get AI scores')}</button>
-      : <a href="/settings">{examples ? t('连接模型，评估调整后的材料 / Connect a model to assess the revised materials')
+      : <a href={routeHref('/settings')}>{examples ? t('连接模型，评估调整后的材料 / Connect a model to assess the revised materials')
         : t('连接模型，获取 AI 评分 / Connect a model to get AI scores')}</a>)}
     {!reverse && item.scores && <section className="review-score-panel" aria-labelledby={'score-title-' + item.id}>
       <header className="review-score-head">
@@ -268,7 +269,7 @@ export function ReviewCard({ item, number, interview, data, save, update, aiAvai
     </section>}
     {!reverse && item.scores && !optimized && (aiAvailable || preset
       ? <button type="button" className="primary" disabled={!!busy} onClick={() => generate('optimize')}>{preset ? t('查看示例优化稿 / View sample improvement') : t('AI 优化回答 / Optimize answer with AI')}</button>
-      : <a href="/settings">{t('连接模型，优化回答 / Connect a model to optimize your answer')}</a>)}
+      : <a href={routeHref('/settings')}>{t('连接模型，优化回答 / Connect a model to optimize your answer')}</a>)}
     {!reverse && optimized && <section className="review-script" data-comparing={comparing}>
       <header className="review-script-heading">
         <h4 ref={scriptTitle} tabIndex={-1}>{t('优化回答逐字稿 / Optimized spoken answer')}</h4>
@@ -365,7 +366,7 @@ function ReviewSuggestions({ item, interview, data, save, suggestions }: Pick<Pr
     {entries.map(entry => <label key={entry.original} className="review-suggestion">
       <input type="checkbox" disabled={saving} checked={tasks.some(entry.matches)} onChange={event => toggle(entry, event.target.checked)}/>
       <span>{entry.text}</span></label>)}
-    {tasks.length > 0 && <a href="/insights#practice-actions">{t('查看练习清单 / View practice list')}</a>}
+    {tasks.length > 0 && <a href={routeHref('/insights#practice-actions')}>{t('查看练习清单 / View practice list')}</a>}
     {failed && <p role="alert">{t('未能保存练习清单，请重试。 / Could not save your practice list. Please try again.')}</p>}
   </div>
 }

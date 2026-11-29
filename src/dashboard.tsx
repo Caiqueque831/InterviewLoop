@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { isRetiredSampleInterview, projectCasesAnchor } from './workspace-navigation'
 import { useSampleMode } from './material-settings'
@@ -284,7 +285,7 @@ function InterviewHistory({ interviews, locale, navigate }: {
       {(expanded ? interviews : interviews.slice(0, 4)).map(item => {
         const path = interviewRoute(item)
         return <li key={item.id}>
-          <a className="interview-line" href={path} onClick={event => {
+          <a className="interview-line" href={routeHref(path)} onClick={event => {
             if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return
             event.preventDefault()
             navigate(path)

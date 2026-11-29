@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useId, useState, type FormEvent } from 'react'
 import { selfRubricVersion } from './ability-data'
 import { useTranslation } from './locale'
@@ -78,7 +79,7 @@ export function AnswerAssessment({ item, interviewId, saveAssessment }: {
     {!editing ? <div className="actions">
       <button type="button" aria-expanded={false} onClick={() => { setEditing(true); setFailed(false); setSavedNotice(false) }}>
         {savedDimensions.length ? t('修改自评 / Edit self-assessment') : t('给这次回答做自评 / Rate my answer')}</button>
-      {savedDimensions.length > 0 && <a href={'/insights?' + analysis + '#ability-profile'}>{t('查看本场能力分析 / View skills for this interview')}</a>}
+      {savedDimensions.length > 0 && <a href={routeHref('/insights?' + analysis + '#ability-profile')}>{t('查看本场能力分析 / View skills for this interview')}</a>}
       {savedNotice && <span role="status" className="meta">{savedDimensions.length ? t('自评已保存 / Self-assessment saved') : t('自评已清空 / Self-assessment cleared')}</span>}
     </div> : <form className="assessment-editor" onSubmit={submit}>
       <h4>{t('给这次回答做自评 / Rate my answer')}</h4>

@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { preferredReviewVersion, localizedReviewVersion } from './review-version'
 import { interviewName } from './sample-identity'
 import { confirmAction } from './confirmation'
@@ -82,8 +83,8 @@ function Report({ data, item, save }: { data: LocalData; item: Interview; save: 
     }}><summary>{i+1}. {q.questionTranslations?.[language] ?? q.question}</summary><p className="preserve">{q.answer}</p>{preset
       ? <><h3>{t('示例参考回答 / Sample reference answer')}</h3><p className="preserve">{localizedReviewVersion(q, preferredReviewVersion(q), language)?.text ?? preferredReviewVersion(q)?.text}</p></>
       : <Feedback item={q} language={language}/>}</details>)}
-    {!preset && <div className="actions"><a href={'/interviews/' + encodeURIComponent(item.id) + '/review'}>{t('打开逐题复盘 / Open detailed review')} ↗</a>
-    <a href={'/insights?source=ai&interview='+encodeURIComponent(item.id)+'#ability-profile'}>{t('在成长档案查看雷达 / Open growth radar')} ↗</a></div>}
+    {!preset && <div className="actions"><a href={routeHref('/interviews/' + encodeURIComponent(item.id) + '/review')}>{t('打开逐题复盘 / Open detailed review')} ↗</a>
+    <a href={routeHref('/insights?source=ai&interview='+encodeURIComponent(item.id)+'#ability-profile')}>{t('在成长档案查看雷达 / Open growth radar')} ↗</a></div>}
   </section>
 }
 
@@ -259,7 +260,7 @@ export function MockInterview({data,save,available,navigate,reportId,onReportCha
       await summarize(entry,language,signal)
     })
   }
-  const notReady=!available && <p className="notice">{t('先连接模型，即可出题并获得评分。 / Connect a model to generate questions and receive scores.')} <a href="/settings?from=mock#ai-connection">{t('打开 AI 设置 / Open AI settings')} ↗</a></p>
+  const notReady=!available && <p className="notice">{t('先连接模型，即可出题并获得评分。 / Connect a model to generate questions and receive scores.')} <a href={routeHref('/settings?from=mock#ai-connection')}>{t('打开 AI 设置 / Open AI settings')} ↗</a></p>
   return <div className="mock-room">
     <header className="mock-heading"><div><h1>{t('模拟面试 / Mock interview')}</h1><p>{t('选一个岗位，把想说的话练出声。 / Pick a role and practise answering out loud.')}</p></div><div className="mock-companion"><CompanionPortrait gender={data.settings.companionGender}/></div></header>
     {error && <p role="alert" className="notice error">{t(error)}</p>}

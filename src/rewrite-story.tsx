@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useEffect, useRef, useState } from 'react'
 import { aiError, aiRequest, type ExtractedExperience } from './ai'
 import { useTranslation } from './locale'
@@ -71,7 +72,7 @@ export function RewriteStory({original,point,target,source,study,language,availa
       request.current = null
     }
   }
-  if (!available) return <a className="button" href="/settings#ai-connection">{t('连接 AI，重写这条经历 / Connect AI to rewrite this story')}</a>
+  if (!available) return <a className="button" href={routeHref('/settings#ai-connection')}>{t('连接 AI，重写这条经历 / Connect AI to rewrite this story')}</a>
   return <details className="form">
     <summary>{t('从这条简历要点重新深挖 / Rewrite from this résumé point')}</summary>
     <blockquote>{reflowResumePoint(point.text)}</blockquote>

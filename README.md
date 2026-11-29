@@ -2,13 +2,15 @@
 
 给连续参加实习或校招面试的学生使用。围绕一个岗位写下准备题，面试后留下实际问答和下次要练的事，从成长档案找出下次要练的回答。手动记录和教学示例可以离线使用。
 
-**在线使用**　老师和同学可直接打开 [Product Gallery 示例](https://interviewloop.caiqueque831-gallery.workers.dev/demo)，无需账号、安装或 API Key。要在完整工作区练习，可打开 [InterviewLoop 在线版](https://interviewloop.caiqueque831-gallery.workers.dev/)，在「设置」启用「使用示例材料」。每位使用者的简历、面试和练习记录保存在各自的浏览器中。要用自己的材料调用 AI，可在「设置」选择服务商、测试连接并保存。以前在 Windows 本机网址保存的资料，可从原浏览器的原地址导出后导入在线版。
+**MGT5003 Product Gallery**　打开 GitHub Pages 课堂版，点击「用示例试一场」即可使用两个预置案例，体验档案、备题、模拟和复盘。无需账号、安装或 API Key。课堂版支持手动记录，实时 AI 生成、评分和翻译需要带后端的版本。 [进入课堂版](https://caiqueque831.github.io/InterviewLoop/)
+
+**带后端的版本**　在「设置」可以配置模型。每位使用者的简历、面试和练习记录保存在各自的浏览器中。换网址时，可以从原网址导出记录，再导入新网址。 [Cloudflare Workers 版](https://interviewloop.caiqueque831-gallery.workers.dev/)
 
 首页左侧可以继续准备下一场面试，在「设置 → 我的练习搭子」里换一位陪练。练习间隙点「歇一会儿」，可以在窗边小猫的陪伴下休息 24 秒，随时回到原来的进度。
 
 ## 第一次使用，直接在正式页面试一场
 
-首页的 **新手引导** 默认展开，可选 **用示例试一场** 或 **用我的简历准备**。收起引导会同时隐藏两个入口，再次展开即可找回。使用自己的简历时，按提示连接 API Key，再到个人档案导入简历和添加目标岗位。
+首页的 **新手引导** 默认展开，可选 **用示例试一场** 或 **用我的简历准备**。收起引导会同时隐藏两个入口，再次展开即可找回。使用自己的简历时，可在个人档案导入简历和添加目标岗位。需要实时 AI 时，请在带后端的版本配置模型。
 
 想先体验，可点 **用示例试一场**。页面会打开个人档案顶部，对应的岗位和简历已经选好。打开 **填写简历** 可以在页内读原文，点 **整理经历** 进入经历素材区。「我的目标岗位」提供两组示例。林禾对应消费品牌的市场营销与运营培训生，许澄对应消费科技品牌的海外整合营销培训生。切换示例岗位或示例简历会同时切换另一项，经历素材、面试准备、模拟面试和面试复盘都使用对应的一组材料。这个设置同时作用于档案、准备、模拟、复盘和成长档案。
 
@@ -21,7 +23,7 @@
 
 原样示例优先使用标出的**预置参考**，无需 API Key。想让 AI 根据自己的简历、其他岗位或修改后的回答生成新内容，可在设置中连接模型，再回到对应页面点击生成。
 
-也可直接双击 **InterviewLoop_Demo.html** 离线浏览课堂示例，或打开 [在线示例导览](https://interviewloop.caiqueque831-gallery.workers.dev/demo)。导览提供林禾和许澄各自的简历、职位描述和完整业务一面问答，均可复制或下载。编辑逐字稿、试加题库、勾选任务都只在本次页面生效。需要保存进度、上传自己的材料或连接模型时，请使用完整网页。
+也可直接双击 **InterviewLoop_Demo.html** 离线浏览课堂示例。在线导览提供林禾和许澄各自的简历、职位描述和完整业务一面问答，均可复制或下载。编辑逐字稿、试加题库、勾选任务都只在本次页面生效。需要保存进度和上传材料时，可进入课堂工作区。 [在线示例导览](https://caiqueque831.github.io/InterviewLoop/demo/)
 
 ## 新建与复盘
 
@@ -105,7 +107,11 @@ Start-InterviewLoop.cmd
 
 ## 公开部署
 
-Product Gallery 部署使用独立的 Cloudflare Workers 地址。课堂试用的预置示例无需配置 AI。 [打开在线示例](https://interviewloop.caiqueque831-gallery.workers.dev/demo)
+### GitHub Pages 课堂版
+
+GitHub Pages 的发布来源是 GitHub Actions。`main` 分支更新后，工作流安装依赖、运行测试，然后用 `npm run build:pages` 生成静态目录 `dist-pages` 并发布。Vite 资源位于 `/InterviewLoop/`，页面目录支持直接打开和刷新。面试详情链接在准备或复盘页用 `view` 参数保留当前面试。字体、图标、插图和 PDF 解析资源随构建发布。 [课堂试用入口](https://caiqueque831.github.io/InterviewLoop/)
+
+### Cloudflare Workers 完整版
 
 项目配置使用 [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)，部署包包含前端和同域 `/api/ai/*` 代理。Workers 账户需要启用 Workers。浏览器数据按站点来源保存，因此本机的简历和面试记录不会随部署上传到公开站点。
 

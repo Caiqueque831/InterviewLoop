@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { useMemo, useState } from 'react'
 import { previousSession, scoreSessions, type ScoreSession } from './ability-data'
@@ -118,7 +119,7 @@ export function EmptyRadar({ data, source }: { data: LocalData; source?: 'ai' })
       <p aria-live="polite">{t(prompts[selected])}</p>
       <span>{source === 'ai' ? t('在逐题复盘中获取 AI 评分，即可绘图。 / Score an answer with AI in review to plot it here.')
         : t('完成一次逐题评分，即可看到自己的五维图。 / Rate an answer to draw your own profile.')}</span>
-      <a href={target}>{action}<i aria-hidden="true"> ↗</i></a>
+      <a href={routeHref(target)}>{action}<i aria-hidden="true"> ↗</i></a>
     </div>
   </>
 }
@@ -155,7 +156,7 @@ export function DashboardRadar({ data }: { data: LocalData }) {
           <span>{axis?.mean?.toFixed(1) ?? '—'} / 5 · {axis?.entries.length ?? 0} {t('题 / questions')}
             {showPrevious && previous?.dimensions[selected].mean != null && <> · {t('上场 / Previous')} {previous.dimensions[selected].mean.toFixed(1)}</>}</span></div>
         <p>{t(prompts[selected])}</p>
-        <a href={detailsLink}>{item ? t('查看原题与评分 / View question and scores') : t('打开逐题复盘 / Open question review')}<i aria-hidden="true"> ↗</i></a>
+        <a href={routeHref(detailsLink)}>{item ? t('查看原题与评分 / View question and scores') : t('打开逐题复盘 / Open question review')}<i aria-hidden="true"> ↗</i></a>
       </div>
     </> : <EmptyRadar data={scopedData} />}
   </section>

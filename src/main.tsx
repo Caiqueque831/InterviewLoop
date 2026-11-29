@@ -1,3 +1,4 @@
+import { assetHref, isPagesBuild, routeAddress, routeHref } from './site'
 import { interviewName } from './sample-identity'
 import { ArrowLeft, Bookmark, ChevronDown, FileText, Pencil } from 'lucide-react'
 import { ConfirmationHost, confirmAction } from './confirmation'
@@ -37,7 +38,7 @@ import { RecordTransferPanel } from './record-transfer-panel'
 import { PreparationWordButton, WordDownloadButton } from './preparation-word-button'
 import { profileFilename, profileWord } from './profile-word'
 import { LanguageContext, translate, useTranslation, type Message } from './locale'
-import { aiError, aiRecipient, clearAiCache } from './ai'
+import { aiError, aiRecipient, clearAiCache, pagesAiNotice } from './ai'
 import { localizeReports, needsTranslation } from './localize-reports'
 import { PrepareWorkspace, type Save } from './prepare'
 import { favoritesLink, prepAnchor, PreparationFavorites } from './preparation-favorites'
@@ -71,7 +72,7 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
       interviewerRole: interviewFieldLabel(item.interviewerRole ?? '', 'interviewerRole', text => translate(workspace.settings.reportLanguage, text)),
     }) }, [workspace])
   const translateOnSwitch = useRef(false)
-  const [address, setAddress] = useState(location.pathname + location.search)
+  const [address, setAddress] = useState(routeAddress)
   const route = address.split('?')[0]
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -125,13 +126,17 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
   }
 
   useEffect(() => {
-    load(sampleEntry(location.pathname + location.search))
+    const initialAddress = routeAddress()
+    if (isPagesBuild && location.pathname.includes('/interviews/') && initialAddress.startsWith('/interviews/')) {
+      history.replaceState(history.state, '', routeHref(initialAddress + location.hash))
+    }
+    load(sampleEntry(initialAddress))
     const unsubscribe = onWorkspaceChange(() => load(), sampleMode)
     const onPop = () => {
       stopTranslation()
-      const entry = sampleEntry(location.pathname + location.search)
+      const entry = sampleEntry(routeAddress())
       if (sampleMode && entry) load(entry)
-      setAddress(location.pathname + location.search)
+      setAddress(routeAddress())
       setMenu(false)
     }
     window.addEventListener('popstate', onPop)
@@ -147,13 +152,13 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
   }
 
   function navigate(path: string) {
-    if (path === location.pathname + location.search + location.hash) { setMenu(false); return }
+    if (path === routeAddress() + location.hash) { setMenu(false); return }
     stopTranslation()
     if (match && interview) saveScrollPosition(sampleMode, route, window.scrollY)
     const entry = sampleEntry(path)
     if (sampleMode && entry) load(entry)
-    history.pushState(null, '', path)
-    setAddress(location.pathname + location.search)
+    history.pushState(null, '', routeHref(path))
+    setAddress(routeAddress())
     setMenu(false)
     window.scrollTo(0, 0)
   }
@@ -216,8 +221,8 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
     const hasLinkedCard = (room: Interview) => room.prep.some(item => '#' + prepAnchor(item.id) === location.hash)
     const other = data.interviews.find(room => room.id === integratedInterviewId)
     if (!other || hasLinkedCard(interview) || !hasLinkedCard(other)) return
-    const path = '/interviews/' + other.id + '/prepare' + location.search
-    history.replaceState(null, '', path + location.hash)
+    const path = '/interviews/' + other.id + '/prepare' + routeAddress().slice(route.length)
+    history.replaceState(null, '', routeHref(path + location.hash))
     load(other.id)
     setAddress(path)
   }, [sampleMode, data, route, interview])
@@ -226,7 +231,7 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
   useEffect(() => {
     if (!legacyMockPrep || !interview) return
     const path = '/mock?report=' + encodeURIComponent(interview.id)
-    history.replaceState(null, '', path)
+    history.replaceState(null, '', routeHref(path))
     setAddress(path)
   }, [legacyMockPrep, interview?.id])
   useEffect(() => {
@@ -238,7 +243,7 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
     if (!currentId || !match) return
     rememberInterview(sampleMode, match[2] === 'prepare' ? 'prepare' : 'review', currentId)
     const keep = () => {
-      if (location.pathname === route) saveScrollPosition(sampleMode, route, window.scrollY)
+      if (routeAddress().split('?')[0] === route) saveScrollPosition(sampleMode, route, window.scrollY)
     }
     const position = scrollPosition(sampleMode, route)
     const frame = window.requestAnimationFrame(() => {
@@ -333,6 +338,7 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
         if (!await save(current => ({ ...current, settings: { ...current.settings, reportLanguage } }))) translateOnSwitch.current = false
       }} />
       <main id="content" tabIndex={-1}>
+        {isPagesBuild && base !== '/demo' && <p className="notice" id={base === '/settings' ? 'ai-connection' : undefined}>{t(pagesAiNotice)}</p>}
         {translating && <p className="notice" role="status">{t('正在转换报告语言 / Translating reports')}</p>}
         {translationError && <p className="notice error" role="alert">{t(translationError)}</p>}
         {visibleReports && !translating && pendingTranslation && <div className="notice record">
@@ -654,7 +660,7 @@ function InterviewPage({ title, interview, data, mode, navigate, save, aiAvailab
   }, [])
   const interviews = jobInterviews(data.interviews)
   if (!interview) return <><Heading title={title}>{t(['全部面试 · ' + interviews.length + ' 场', 'All interviews · ' + interviews.length])}</Heading>
-    {location.pathname.startsWith('/interviews/') && <p role="status">{t('这场面试已找不到。 / This interview could not be found.')}</p>}
+    {routeAddress().startsWith('/interviews/') && <p role="status">{t('这场面试已找不到。 / This interview could not be found.')}</p>}
     {mode === 'prepare' && <PreparationFavorites interviews={interviews} language={data.settings.reportLanguage} save={save} />}
     <InterviewList interviews={interviews} mode={mode} navigate={navigate} save={save} />
   </>
@@ -671,7 +677,7 @@ function InterviewPage({ title, interview, data, mode, navigate, save, aiAvailab
   }
   return <>
     <nav className="interview-switcher" aria-label={t('面试记录导航 / Interview records')}>
-      <a href={interview.simulation ? '/mock#mock-history' : '/' + mode} className="interview-back">
+      <a href={routeHref(interview.simulation ? '/mock#mock-history' : '/' + mode)} className="interview-back">
         <ArrowLeft size={17} aria-hidden="true"/>{t(interview.simulation ? '返回模拟面试记录 / Back to mock interview history' : '返回全部面试 / Back to all interviews')}
         {!interview.simulation && <span className="interview-count">{interviews.length}</span>}
       </a>
@@ -694,7 +700,7 @@ function InterviewPage({ title, interview, data, mode, navigate, save, aiAvailab
           {interview.date && <time dateTime={interview.date}>{interview.date.replaceAll('-', '.')}</time>}
           {interview.round && <span>{interview.round}</span>}
         </div>}
-        <img className="stage-illustration" src={mode === 'prepare' ? '/art/studio-prep.webp' : '/art/studio-review.webp'}
+        <img className="stage-illustration" src={assetHref(mode === 'prepare' ? 'art/studio-prep.webp' : 'art/studio-review.webp')}
           width="165" height="103" alt="" />
       </div>
     </header>
@@ -711,7 +717,7 @@ function InterviewPage({ title, interview, data, mode, navigate, save, aiAvailab
           {mode === 'prepare' && !interview.simulation && <button type="button" aria-expanded={editing}
             onClick={() => setEditing(!editing)}><Pencil size={15} aria-hidden="true"/>{t('编辑面试信息 / Edit interview details')}</button>}
           {mode === 'prepare' && <PreparationWordButton bank={{ ...interview, company: interviewName(interview, 'company', t), role: interviewName(interview, 'role', t) }}/>}
-          {mode === 'prepare' && <a href={favoritesLink} className="context-favorites"><Bookmark size={15} aria-hidden="true"/>{t('我的收藏 / My favorites')}</a>}
+          {mode === 'prepare' && <a href={routeHref(favoritesLink)} className="context-favorites"><Bookmark size={15} aria-hidden="true"/>{t('我的收藏 / My favorites')}</a>}
           {canStartReview && <button type="button" className="stage-action" aria-describedby="snapshot-note" onClick={() => void beginReview()}>
             {t('保存准备记录，开始复盘 / Save preparation and start review')}
           </button>}
@@ -779,8 +785,8 @@ function Settings({ data, save, status }: { data: LocalData; save: Save; status:
         {modeError && <p role="alert">{t('未能保存选择。请检查浏览器是否允许本站存储数据。 / Could not save your choice. Check whether the browser allows this site to store data.')}</p>}
       </section>
       <CompanionSettings data={data} save={save} cloud={status?.speech} />
-      {new URLSearchParams(location.search).get('from') === 'mock' && <p className="notice"><a href="/mock">{t('配置完成后，进入模拟面试 / After setup, open mock interview')} →</a></p>}
-      <ConnectionSettings language={data.settings.reportLanguage} status={status} onboarding={new URLSearchParams(location.search).get('from') === 'guide'} />
+      {!isPagesBuild && new URLSearchParams(location.search).get('from') === 'mock' && <p className="notice"><a href={routeHref('/mock')}>{t('配置完成后，进入模拟面试 / After setup, open mock interview')} →</a></p>}
+      {!isPagesBuild && <ConnectionSettings language={data.settings.reportLanguage} status={status} onboarding={new URLSearchParams(location.search).get('from') === 'guide'} />}
       <section className="card"><h2>{t('报告语言 / Report language')}</h2>
         <p>{t('当前选择 / Current selection')} · {data.settings.reportLanguage === 'zh' ? t('中文 / Chinese') : t('英文 / English')}</p>
       </section>

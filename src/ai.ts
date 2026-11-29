@@ -1,7 +1,10 @@
 import { sampleAiResponse } from './demo-ai'
+import { isPagesBuild } from './site'
 import { confirmAction } from './confirmation'
 import { activeConnection, allowAiUse, providers, connectionChanged, connectionStorage, safeHttpStatus, safeProviderRequestId, type Provider } from './ai-connection'
 import type { Experience, Language } from './model'
+
+export const pagesAiNotice = '课堂版支持预置示例和手动练习，实时 AI 生成、评分和翻译需要带后端的版本。 / The classroom edition supports preset examples and manual practice. Live AI generation, scoring, and translation require the server-enabled edition.'
 
 export interface PreparedContent {
   question: string
@@ -42,6 +45,7 @@ export async function aiRequest<T>(route: string, reportLanguage: Language, inpu
     signal?.throwIfAborted()
     return structuredClone(sampleAiResponse(route, input, reportLanguage)) as T
   }
+  if (isPagesBuild) throw new AiResponseError('pages_ai_unavailable')
   const personal = activeConnection()
   const revision = cacheRevision
   const body = JSON.stringify({ reportLanguage, input })
@@ -83,6 +87,7 @@ export async function testAiConnection(reportLanguage: Language, credentials: Re
 }
 
 async function fetchAiOutput<T>(route: string, body: string, personal?: RequestConnection, signal?: AbortSignal): Promise<T> {
+  if (isPagesBuild) throw new AiResponseError('pages_ai_unavailable')
   let response: Response
   try {
     response = await fetch('/api/ai/' + route, {
@@ -108,6 +113,7 @@ async function fetchAiOutput<T>(route: string, body: string, personal?: RequestC
 }
 
 export async function aiStatus(): Promise<{ configured: boolean; local?: boolean; ready?: boolean; speech?: boolean }> {
+  if (isPagesBuild) return { configured: false }
   const connection = activeConnection()
   if (connection) return { configured: true, ready: true, speech: connection.provider === 'openai' }
   const response = await fetch('/api/ai/status', { cache: 'no-store' })
@@ -132,6 +138,7 @@ function proxyFailure(response: Response) {
 }
 
 export const aiErrorMessages: Record<string, string> = {
+  pages_ai_unavailable: pagesAiNotice,
   consent_cancelled: '',
   candidate_question: '这是一段候选人反问，已作为面试对话保留。 / This candidate question is kept as part of the interview conversation.',
   sample_mismatch: '此预置回答仅适用于对应的教学材料。请恢复示例材料，或连接模型为当前内容生成回答。 / This example requires the matching teaching material. Restore the sample or connect a model for your content.',

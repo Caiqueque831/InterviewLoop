@@ -1,3 +1,4 @@
+import { routeHref } from './site'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from './locale'
 import { displayVersion } from './localize-reports'
@@ -69,9 +70,9 @@ function CardEvidence({ item, historyLinks, resumeIds, originals, onOpenJobDescr
         {isJD ? <a href="#job-description" onClick={event => {
           if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onOpenJobDescription?.()
         }}>{t('查看职位描述 / View job description')}</a> : <div className="evidence-links">
-          {personalSource && <a href={resumeIds.includes(personalSource) ? '/profile' : '/profile#experience-' + personalSource}>
+          {personalSource && <a href={routeHref(resumeIds.includes(personalSource) ? '/profile' : '/profile#experience-' + personalSource)}>
             {t('查看个人档案 / Open profile')}</a>}
-          {historyRefs.map((key, index) => <a key={key} href={historyLinks.get(key)}>{t('查看历史来源 / View historical source')}{historyRefs.length > 1 && ' ' + (index + 1)}</a>)}
+          {historyRefs.map((key, index) => <a key={key} href={routeHref(historyLinks.get(key))}>{t('查看历史来源 / View historical source')}{historyRefs.length > 1 && ' ' + (index + 1)}</a>)}
         </div>}
       </section>
     })}
@@ -196,7 +197,7 @@ export function AnswerCard({ item, language, update, questionTasks, remove, hist
       {!preview && <>
         <button type="button" aria-pressed={item.favorite} onClick={() => void update(row => ({ ...row, favorite: !row.favorite }))}>
           {item.favorite ? t('取消收藏 / Remove favorite') : t('收藏 / Favorite')}</button>
-        {item.favorite && <a href={favoritesLink} className="favorite-jump">{t('查看收藏列表 / View favorites')}</a>}
+        {item.favorite && <a href={routeHref(favoritesLink)} className="favorite-jump">{t('查看收藏列表 / View favorites')}</a>}
         {item.versions.length > 1 && <button type="button" aria-expanded={history} onClick={() => setHistory(!history)}>{t('版本记录 / Version history')}</button>}
         {remove && <button type="button" className="danger" onClick={async () => {
           const confirmed = await confirmAction(t('删除这道准备题？ / Delete this preparation question?'), t('删除准备题 / Delete question'),
