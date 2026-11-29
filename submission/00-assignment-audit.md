@@ -18,7 +18,8 @@ InterviewLoop 的演示可直接在浏览器中打开。展示时，用林禾的
 - [AI 辅助开发日志](02-ai-build-log.md)
 - [试用任务与迭代记录](03-user-testing.md)、[个人反思](04-personal-reflection.md)
 - [开发验证记录](05-qa.md) 与 [实际提示词及评分标准](06-interview-prompts.md)
-- 完整网页在「设置」勾选「使用示例材料」即可开始教学练习。材料导览 `/demo` 和离线文件 `InterviewLoop_Demo.html` 提供两份简历、岗位描述、面试问答及预写示范。
+- Product Gallery 访客可直接打开示例导览，无需账号、安装或 API Key。导览和离线文件 `InterviewLoop_Demo.html` 提供两份虚构简历、岗位描述、面试问答及预写示范。 [课堂示例](https://interviewloop.caiqueque831-gallery.workers.dev/demo)
+- 要在工作区练习，请在「设置」勾选「使用示例材料」。 [完整在线版](https://interviewloop.caiqueque831-gallery.workers.dev/)
 
 ## 下一个里程碑
 
