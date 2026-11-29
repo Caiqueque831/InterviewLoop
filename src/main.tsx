@@ -38,7 +38,7 @@ import { RecordTransferPanel } from './record-transfer-panel'
 import { PreparationWordButton, WordDownloadButton } from './preparation-word-button'
 import { profileFilename, profileWord } from './profile-word'
 import { LanguageContext, translate, useTranslation, type Message } from './locale'
-import { aiError, aiRecipient, clearAiCache, pagesAiNotice } from './ai'
+import { aiError, aiRecipient, clearAiCache } from './ai'
 import { localizeReports, needsTranslation } from './localize-reports'
 import { PrepareWorkspace, type Save } from './prepare'
 import { favoritesLink, prepAnchor, PreparationFavorites } from './preparation-favorites'
@@ -338,7 +338,11 @@ function Workspace({ sampleMode }: { sampleMode: boolean }) {
         if (!await save(current => ({ ...current, settings: { ...current.settings, reportLanguage } }))) translateOnSwitch.current = false
       }} />
       <main id="content" tabIndex={-1}>
-        {isPagesBuild && base !== '/demo' && <p className="notice" id={base === '/settings' ? 'ai-connection' : undefined}>{t(pagesAiNotice)}</p>}
+        {isPagesBuild && base !== '/demo' && <p className="notice" id={base === '/settings' ? 'ai-connection' : undefined}>
+          {t(['仅支持无API Key的示例简历测试，如需导入简历，请使用', 'Only sample résumé testing is supported without an API key. To import your own résumé, use '])}
+          <a href="https://interviewloop-practice-studio.scut-lang.chatgpt.site">{t('链接2 / Link 2')}</a>
+          {t(['，连接VPN并配置API Key进行练习', ', connect to a VPN and configure an API key before practicing.'])}
+        </p>}
         {translating && <p className="notice" role="status">{t('正在转换报告语言 / Translating reports')}</p>}
         {translationError && <p className="notice error" role="alert">{t(translationError)}</p>}
         {visibleReports && !translating && pendingTranslation && <div className="notice record">

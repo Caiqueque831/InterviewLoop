@@ -4,7 +4,7 @@ import { confirmAction } from './confirmation'
 import { activeConnection, allowAiUse, providers, connectionChanged, connectionStorage, safeHttpStatus, safeProviderRequestId, type Provider } from './ai-connection'
 import type { Experience, Language } from './model'
 
-export const pagesAiNotice = '课堂版支持预置示例和手动练习，实时 AI 生成、评分和翻译需要带后端的版本。 / The classroom edition supports preset examples and manual practice. Live AI generation, scoring, and translation require the server-enabled edition.'
+const pagesAiNotice = '课堂版支持预置示例和手动练习，实时 AI 生成、评分和翻译需要带后端的版本。 / The classroom edition supports preset examples and manual practice. Live AI generation, scoring, and translation require the server-enabled edition.'
 
 export interface PreparedContent {
   question: string
