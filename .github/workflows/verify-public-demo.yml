@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   check-public-demo:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     env:
       DEMO_ORIGIN: https://interviewloop.caiqueque831-gallery.workers.dev
     steps:
@@ -27,3 +27,66 @@ jobs:
             grep -qi '<title>.*InterviewLoop' "$output"
           done
           curl --fail-with-body --silent --show-error --max-time 15 "$DEMO_ORIGIN/api/ai/status" | jq -e 'type == "object" and .configured == false'
+      - name: Exercise the keyless Demo in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm install --no-save --no-audit --no-fund playwright@1.65.1
+          npx playwright install chromium
+          node <<'NODE'
+          const assert=require('node:assert/strict')
+          const {chromium}=require('playwright')
+          ;(async()=>{
+           const base=process.env.DEMO_ORIGIN
+           let browser
+           try{
+            const status=await fetch(base+'/api/ai/status',{signal:AbortSignal.timeout(15000)})
+            assert(status.ok,'AI proxy route is not healthy')
+            assert.match(status.headers.get('content-type'),/application\/json/)
+            const statusBody=await status.json()
+            assert.equal(statusBody.configured,false)
+            browser=await chromium.launch()
+            const page=await browser.newPage({acceptDownloads:true})
+            page.setDefaultTimeout(12500)
+            let ai=0
+            const errors=[]
+            page.on('pageerror',e=>errors.push(e.message))
+            page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname.startsWith('/api/ai/'))ai++})
+            for(const route of ['/','/profile','/prepare','/mock','/review','/insights','/settings','/demo']){
+             const response=await page.goto(base+route)
+             assert.equal(response.status(),200,route)
+             await page.locator('main h1').first().waitFor()
+             assert.equal((await page.reload()).status(),200,route+' reload')
+             await page.locator('main h1').first().waitFor()
+            }
+            await page.getByRole('button',{name:'English',exact:true}).click()
+            await page.getByRole('heading',{name:'Interview walkthrough',exact:true}).waitFor()
+            await page.getByRole('button',{name:'Explore the role and stories',exact:true}).click()
+            await page.getByRole('button',{name:'Practise with this story',exact:true}).click()
+            await page.getByRole('heading',{name:'Prepare an interview answer',exact:true}).waitFor()
+            await page.getByRole('button',{name:'Explore the review',exact:true}).click()
+            await page.getByRole('heading',{name:'Review the interview',exact:true}).waitFor()
+            await page.goto(base+'/settings')
+            await page.getByRole('heading',{name:'Settings',exact:true}).waitFor()
+            await page.getByLabel('Use example materials',{exact:false}).check()
+            await page.goto(base+'/interviews/interviewloop-example-marketing-operations/prepare')
+            assert.equal((await page.reload()).status(),200)
+            await page.locator('main h1').first().waitFor()
+            await page.goto(base+'/settings')
+            await page.getByLabel('Use example materials',{exact:false}).uncheck()
+            await page.goto(base+'/profile')
+            const fixture=await browser.newPage()
+            await fixture.setContent('<p>Fictional Gallery upload fixture</p><p>Marketing internship sample only.</p>')
+            const pdf=await fixture.pdf()
+            await fixture.close()
+            await page.locator('input[type=file][accept*=".pdf"]').setInputFiles({name:'gallery-fixture.pdf',mimeType:'application/pdf',buffer:pdf})
+            await page.getByText('Saved as the current r\u00e9sum\u00e9.',{exact:true}).waitFor()
+            await page.reload()
+            await page.getByText('gallery-fixture.pdf',{exact:true}).first().waitFor({state:'attached'})
+            assert.equal(ai,0,'No AI requests should be needed by the walkthrough and local upload')
+            assert.deepEqual(errors,[])
+            console.log('PASS routes and refresh: 8 entry pages plus sample preparation detail. PASS English persistence, no-key walkthrough, sample mode and local PDF upload. AI proxy configured: '+statusBody.configured)
+           }finally{await browser?.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          NODE
