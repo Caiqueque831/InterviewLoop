@@ -1,0 +1,23 @@
+.demo-workspace { max-width: 960px; margin-inline: auto; display: grid; gap: 20px; min-width: 0; }
+.demo-heading { display: flex; align-items: flex-start; gap: 15px; padding: clamp(22px, 4vw, 40px); background: #eee9fc; color: #28203b; border-radius: 20px; }
+.demo-heading > svg { flex: none; margin-top: 7px; color: #59448e; }
+.demo-heading h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 8px; }
+.demo-heading p { margin: 0; line-height: 1.65; max-width: 70ch; }
+.demo-steps, .demo-options, .demo-material-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.demo-steps { padding-bottom: 8px; border-bottom: 1px solid var(--border,#dedce6); }
+.demo-steps button[aria-current=step] { background: #53449b; color: white; border-color: #53449b; }
+.demo-workspace button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.demo-card { display: grid; gap: 15px; min-width: 0; }
+.demo-card h2, .demo-card h3, .demo-card h4, .demo-card p { margin: 0; }
+.demo-material-header { justify-content: space-between; gap: 12px; }
+.demo-material { font: inherit; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; border-radius: 12px; padding: 16px 20px; background: #f6f5f9; max-height: 26rem; overflow: auto; }
+.demo-answer { display: grid; gap: 12px; }
+.demo-card blockquote { margin: 0; border-left: 3px solid #b5a9d4; padding: 4px 14px; }
+.demo-card details[open] > :not(summary) { margin-top: 10px; }
+.demo-bank ul { list-style: none; padding: 0; }
+.demo-bank li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.demo-bank li > :last-child { flex: none; }
+.demo-bank li > :first-child { text-align: start; }
+.demo-editor { width: 100%; box-sizing: border-box; resize: vertical; }
+.demo-answer > details > ol > li > .report-text { margin-block: .5rem 1rem; }
+@media (max-width: 480px) { .demo-heading { padding: 18px; } .demo-heading > svg { display: none; } .demo-steps { display:grid; grid-template-columns: 1fr 1fr; } }

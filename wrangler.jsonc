@@ -1,0 +1,15 @@
+{
+  "name": "interviewloop",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/ai/*"]
+  },
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "AI_VISITOR_LIMIT", "namespace_id": "2601", "simple": { "limit": 40, "period": 60 } },
+    { "name": "AI_SHARED_LIMIT", "namespace_id": "2602", "simple": { "limit": 40, "period": 60 } }
+  ]
+}

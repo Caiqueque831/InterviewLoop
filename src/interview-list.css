@@ -1,0 +1,14 @@
+.interview-list-toolbar, .interview-select-all, .interview-list-title {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.interview-list-toolbar { flex-wrap: wrap; }
+.interview-list-toolbar > button:only-child, .interview-list-toolbar > .actions { margin-inline-start: auto; }
+.interview-select-all { cursor: pointer; }
+.interview-list-title { min-width: 0; overflow-wrap: anywhere; }
+.interview-list input[type="checkbox"] { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .interview-list-toolbar > .actions { margin-inline-start: 0; }
+  .interview-list .record-actions { flex: 1 0 100%; }
+}

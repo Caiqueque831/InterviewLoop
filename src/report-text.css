@@ -1,0 +1,30 @@
+:root { --reading-max: 47.5rem; }
+
+.report-text {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: min(100%, var(--reading-max));
+  min-inline-size: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.report-text:lang(en) { max-inline-size: min(100%, var(--reading-max), 78ch); line-height: 1.7; }
+.review-manuscript {
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+.review-manuscript[data-script-language="en"] { max-inline-size: 56rem; }
+.review-manuscript .report-text { max-inline-size: 100%; }
+.report-text :is(p, ol, ul, li), .report-text .report-heading { margin: 0; }
+.report-text :is(p, .report-heading) { white-space: pre-wrap; line-height: inherit; }
+.report-text :is(ol, ul) { padding-inline-start: 1.5em; }
+.report-text li + li, .report-text li > :is(ol, ul) { margin-block-start: .375rem; }
+.report-text > :nth-child(n + 2) { margin-block-start: .875rem; }
+.report-text > .report-heading { font-size: 1.0625rem; line-height: 1.5; font-weight: 650; }
+.report-text > .report-heading:not(:first-child) { margin-block-start: 1.5rem; }
+.report-text > .report-heading + :not(:first-child) { margin-block-start: .625rem; }

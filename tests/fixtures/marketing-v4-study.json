@@ -1,0 +1,21 @@
+{
+  "title": "奥美广告 · 品牌调研与竞品月报",
+  "detail": "做饮品品牌前期策划时，只看品牌怎么讲产品，我很难知道用户喝起来喜欢什么。我先对照竞品的口味、成分和营销策略，再协助组织内部盲测、问卷及定性调研，把用户的偏好整理给策划团队。\n\n啤酒项目交付的是另一份材料。我负责跟踪六个竞品在微博、抖音等平台的营销活动，按它们在讲什么、用什么形式传播、用户怎样互动来整理，输出月度竞品分析报告。团队能据此了解竞品近期的内容方向。\n\n前一项提供消费者对产品的反馈，后一项梳理市场上的传播动向。比如团队在讨论口味定位时，我会先拿出盲测和访谈的反馈；想了解竞品最近在社媒上讲什么，我会翻到月报里对应的品牌。",
+  "question": "在奥美，哪些问题要问消费者，哪些问题可以通过竞品内容回答？",
+  "oldPrep": {
+    "zh": {
+      "question": "在奥美，哪些问题要问消费者，哪些问题可以通过竞品内容回答？",
+      "script": "做饮品品牌前期策划时，只看品牌怎么讲产品，我很难知道用户喝起来喜欢什么。我先对照竞品的口味、成分和营销策略，再协助组织内部盲测、问卷及定性调研，把用户的偏好整理给策划团队。\n\n啤酒项目交付的是另一份材料。我负责跟踪六个竞品在微博、抖音等平台的营销活动，按它们在讲什么、用什么形式传播、用户怎样互动来整理，输出月度竞品分析报告。团队能据此了解竞品近期的内容方向。\n\n前一项提供消费者对产品的反馈，后一项梳理市场上的传播动向。比如团队在讨论口味定位时，我会先拿出盲测和访谈的反馈；想了解竞品最近在社媒上讲什么，我会翻到月报里对应的品牌。",
+      "task": "分别说出饮品调研与啤酒月报要回答的问题，以及各自留下的交付物。"
+    },
+    "en": {
+      "question": "In beverage brand planning, what can a blind tasting, an interview and a competitor review each tell you?",
+      "script": "At Ogilvy I helped compare competitors’ flavours, ingredients and marketing strategies for a beverage brief, then supported an internal blind tasting and user research. The tasting offered evidence about flavour preference, and interviews helped explain why people made a choice. For a separate beer account I reported monthly on six competitors’ social content, formats and audience interactions. Those reports gave the team references for communication. I organized the taste findings and competitor content separately so the planning team could choose evidence appropriate to each part of its proposal.",
+      "task": "Explain your contribution, the outcome reported and what the evidence can establish."
+    }
+  },
+  "behavioral": {
+    "zh": "做饮品调研时，我会先区分两个问题：竞品最近在说什么，消费者实际喜欢什么。一个看社媒活动，另一个要听消费者自己说、看他们怎么选。\n\n饮品品牌在做前期策划，我先梳理竞品的口味、成分和营销策略，再协助团队做内部盲测、问卷和定性访谈。我把用户表达的偏好归在一起，交给讨论产品定位的同事。\n\n另一次是啤酒品牌的月报。我要跟的是六个竞品在微博、抖音上的内容、形式和互动。最后团队拿到两种能用的东西：讨论口味时翻用户反馈，讨论传播方向时看竞品月报。",
+    "en": "On a beverage brief I separated two questions: what competing brands were saying and what consumers actually preferred. Social monitoring answered the first; tasting and talking to people helped with the second.\n\nFor a beverage planning brief, I reviewed competitors’ flavours, ingredients and marketing approaches. I then helped run an internal blind tasting, surveys and interviews, and organised the reported preferences for colleagues working on positioning.\n\nOn a separate beer brief, I tracked the content, formats and audience responses of six competitors on Weibo and Douyin. The team had different evidence for different decisions: the research for a flavour discussion, the monthly report for a discussion about communications."
+  }
+}

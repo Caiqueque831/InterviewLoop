@@ -1,0 +1,71 @@
+.behavioral-cards .behavioral-heading { gap: .75rem 1.5rem; }
+.behavioral-heading h2 { margin: 0; }
+.behavioral-heading .actions { flex-wrap: nowrap; gap: .45rem; }
+.behavioral-heading .actions span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.behavioral-heading .actions button { min-width: 2.75rem; min-height: 2.75rem; }
+.behavioral-workspace {
+  display: grid;
+  grid-template-columns: minmax(12rem, 14.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.behavioral-directory { padding: .8rem .5rem; background: var(--surface); border-radius: .8rem; }
+.behavioral-directory h3 { margin: 0 .6rem .5rem; color: var(--muted); font-size: .85rem; }
+.behavioral-directory ol { display: grid; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+.behavioral-directory li { margin: 0; }
+.behavioral-directory button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem;
+  width: 100%; min-height: 2.75rem; padding: .45rem .65rem; text-align: start; font-size: .94rem;
+  border: 1px solid transparent; border-radius: .55rem; background: transparent; box-shadow: none;
+}
+.behavioral-directory button:hover:not(:disabled) { background: var(--card); }
+.behavioral-directory button[aria-current="true"] {
+  color: var(--brand-ink); background: var(--brand-soft); box-shadow: inset 3px 0 var(--brand);
+}
+.behavioral-number { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.behavioral-directory [aria-current="true"] .behavioral-number { color: var(--brand-ink); font-weight: 700; }
+.behavioral-topic { overflow-wrap: anywhere; }
+.behavioral-directory small { font-size: .75rem; font-weight: 500; color: var(--muted); }
+.behavioral-directory small span { display: block; color: var(--brand-ink); }
+.behavioral-picker { display: none; }
+.behavioral-cards .behavioral-workspace > .behavioral-question { min-width: 0; padding: 0; margin: 0; border: 0; }
+.behavioral-question > h3 { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.behavioral-story { margin-block: 1rem; padding: .35rem 1.15rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--card); }
+.behavioral-story h4 { margin: 0; }
+.behavioral-story-toggle {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+  width: 100%; min-height: 3rem; padding: .5rem 0; border: 0; border-radius: .35rem; background: transparent;
+  text-align: start; font: inherit; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere;
+}
+.behavioral-story-toggle:hover:not(:disabled) { background: transparent; color: var(--brand-ink); }
+.behavioral-story-toggle:disabled { opacity: 1; }
+.behavioral-story-toggle svg { color: var(--muted); }
+.behavioral-story-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.behavioral-story-label { padding: .15rem .5rem; border-radius: .35rem; background: var(--brand-soft); color: var(--brand-ink); font-size: .8rem; white-space: nowrap; }
+.behavioral-story-body:not([hidden]) { display: grid; gap: 1rem; padding: .55rem 0 .8rem; }
+.behavioral-story-body[hidden] { display: none; }
+.behavioral-preview { margin: .15rem 0 .75rem; color: var(--muted); font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+.behavioral-question .behavioral-material-actions { flex-wrap: wrap; }
+.behavioral-source { display: inline-flex; align-items: center; gap: .4rem; color: var(--brand-ink); min-height: 2.75rem; }
+@media (max-width: 850px) {
+  .behavioral-workspace { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .behavioral-directory { display: none; }
+  .behavioral-workspace > .behavioral-picker { display: grid; gap: .35rem; color: var(--muted); font-size: .9rem; }
+  .behavioral-picker select { width: 100%; min-width: 0; min-height: 2.75rem; color: var(--text); }
+  .behavioral-story { padding-inline: .85rem; }
+  .behavioral-story-toggle { gap: .5rem; }
+  .behavioral-question :is(.profile-action, .behavioral-material-actions a, .behavioral-material-actions button, .editor button) { min-height: 2.75rem; }
+}
+@media (max-width: 400px) {
+  .card.behavioral-cards { padding-inline: .75rem; }
+  .behavioral-question .behavioral-story {
+    padding-inline: 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+}

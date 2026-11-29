@@ -1,0 +1,76 @@
+button.pause-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  color: #244b42;
+  background: #e4f2e8;
+  border: 1px solid #bbd8c7;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+button.pause-trigger:hover:not(:disabled) { color: #1c4236; background: #d4ebdc; border-color: #9fc6af; }
+.pause-trigger svg, .pause-actions svg { width: 16px; height: 16px; stroke-width: 1.8; }
+.pause-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(570px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #c9c4d8;
+  border-radius: 18px;
+  background: #fffdfa;
+  color: #302d40;
+  font: inherit;
+  box-shadow: 0 16px 58px #30223b2a;
+}
+.pause-dialog::backdrop { background: rgba(45, 39, 58, .36); }
+.pause-content { display: grid; gap: 17px; padding: clamp(18px, 4vw, 28px); }
+.pause-head, .pause-actions { display: flex; align-items: center; gap: 9px; }
+.pause-head { justify-content: space-between; }
+.pause-head h2 { margin: 0; font: 700 clamp(1.45rem, 3vw, 1.88rem)/1.2 var(--display); }
+.pause-head h2:focus { outline: none; }
+.pause-head .pause-close { display: grid; place-items: center; min-height: 40px; width: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #605767; }
+.pause-close svg { width: 19px; height: 19px; }
+.pause-scene { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(112px, 1fr); align-items: center; gap: clamp(10px, 2.5vw, 22px); }
+.pause-art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 12px; }
+.pause-clock { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 146px); aspect-ratio: 1; justify-self: center; }
+.pause-orbit, .pause-pulse { position: absolute; border-radius: 50%; }
+.pause-orbit { inset: 0; border: 1px solid #d7d1e8; }
+.pause-orbit i, .pause-orbit b { position: absolute; display: block; border-radius: 50%; }
+.pause-orbit i { width: 9px; height: 9px; top: 12%; right: 11%; background: #eaa76d; }
+.pause-orbit b { width: 6px; height: 6px; bottom: 16%; left: 9%; background: #907dd1; }
+.pause-pulse { inset: 7%; background: #d9eee1; animation: break-breathe 8s ease-in-out infinite; }
+@keyframes break-breathe { 0%, 100% { transform: scale(.78); } 50% { transform: scale(1); } }
+.pause-content:not([data-phase="running"]) .pause-pulse { animation-play-state: paused; }
+.pause-time { position: relative; text-align: center; line-height: 1.1; color: #3a3554; }
+.pause-time strong { display: block; font: 650 clamp(1.7rem, 4vw, 2.6rem)/1 var(--numeric, monospace); font-variant-numeric: tabular-nums; }
+.pause-time span { display: block; margin-top: 3px; font-size: .76rem; font-weight: 550; }
+.pause-prompt { margin: 0; color: #514c5d; font-size: .95rem; line-height: 1.45; }
+.pause-dialog progress { appearance: none; width: 100%; height: 6px; border: none; border-radius: 6px; overflow: hidden; background: #ede9f2; color: #6654bd; }
+.pause-dialog progress::-webkit-progress-bar { background: #ede9f2; }
+.pause-dialog progress::-webkit-progress-value { background: #6654bd; }
+.pause-dialog progress::-moz-progress-bar { background: #6654bd; }
+.pause-actions { justify-content: flex-end; flex-wrap: wrap; }
+.pause-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 16px; border-radius: 9px; }
+.pause-actions .pause-main { color: #fff; background: #5644bb; border-color: #5644bb; }
+.pause-actions .pause-main:hover:not(:disabled) { color: #fff; background: #48379f; border-color: #48379f; }
+.pause-actions .pause-end { color: #4d425d; background: #fffdfa; border-color: #d6cfde; }
+@media (max-width: 465px) {
+  .pause-content { gap: 13px; }
+  .pause-scene { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pause-art { max-height: min(24dvh, 155px); }
+  .pause-clock { width: min(21dvh, 105px); }
+  .pause-actions { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .pause-pulse { animation: none; } }
+@media (forced-colors: active) {
+  .pause-orbit, .pause-pulse { border: 1px solid CanvasText; }
+  .pause-dialog progress { appearance: auto; }
+}

@@ -1,0 +1,15 @@
+.answer-card { display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }
+.answer-card h3, .answer-card h4, .answer-card p { margin: 0; }
+.card-question > h3, .card-question > textarea { font-size: 1.2rem; font-weight: 700; line-height: 1.55; }
+.card-focus, .card-script, .answer-followups > div { display: grid; gap: 6px; }
+.card-focus h4, .card-script > h4, .card-evidence-group h4 { font-weight: 700; color: var(--brand-ink); font-size: .82rem; }
+.card-focus p { color: var(--muted); }
+.card-script textarea, .card-focus p, .card-focus textarea { line-height: 1.75; }
+.answer-card .card-inline-input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 7px 10px; overflow: hidden; resize: none; }
+.answer-card .card-inline-script { min-height: 88px; }
+.answer-card .answer-followups > div, .answer-card .card-evidence-group { margin-top: 12px; }
+.card-evidence-group { padding: 12px 15px; background: var(--surface-alt, #f7f5fb); border-radius: 10px; }
+.card-evidence-group blockquote { margin: 4px 0 6px; padding: 0; border: none; line-height: 1.7; }
+.card-evidence-group a { font-size: .84rem; }
+.evidence-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.answer-card-actions { margin-top: 2px; }

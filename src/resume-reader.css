@@ -1,0 +1,18 @@
+.resume-reader { min-width: 0; margin-block: .8rem; }
+.resume-reader-tools, .resume-reader-tools > div { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.resume-reader-tools { justify-content: space-between; padding-bottom: .55rem; }
+.resume-reader-tools strong { font-size: 1rem; }
+.resume-reader-tools small { margin-inline-start: .6rem; font-weight: 400; color: #615c72; }
+.resume-reader-tools > div { min-width: 0; max-width: 100%; margin-inline-start: auto; justify-content: flex-end; }
+.resume-reader-tools button { display: inline-flex; align-items: center; justify-content: center; gap: .36rem; padding: .4rem .65rem; min-height: 2.2rem; }
+select.resume-jump { width: auto; max-width: min(15rem, 100%); min-height: 2.2rem; }
+.resume-reader-pane, .demo-resume-pane { min-width: 0; max-height: clamp(18rem, 48vh, 30rem); overflow: auto; box-sizing: border-box; padding: 1rem; border: 1px solid #dedbe6; border-radius: .7rem; background: #fff; }
+.resume-reader-pane.is-expanded { max-height: none; }
+.resume-plain-text { color: #252335; font: inherit; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 3; }
+.resume-plain-text [data-resume-line]:focus-visible { outline: 2px solid #7360b5; outline-offset: 2px; }
+.resume-edit-fold { margin-block: .65rem; }
+.resume-edit-fold > summary { margin-block: .35rem .6rem; }
+@media (max-width: 35rem) {
+  .resume-reader-pane, .demo-resume-pane { padding: .75rem; }
+  .resume-reader-tools button { min-height: 2.6rem; }
+}

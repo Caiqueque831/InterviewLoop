@@ -1,0 +1,12 @@
+.question-reader { display: grid; gap: 12px; margin-top: 6px; border-top: 1px solid var(--border); padding-top: 15px; min-width: 0; }
+.question-reader .experience { border-top: 0; padding-top: 0; }
+.question-reader-header, .deck-pagination { display: flex; align-items: center; gap: 8px; }
+.question-reader-header { justify-content: space-between; }
+.question-state { color: #36654b; background: #e7f2ea; border-radius: 5px; padding: 3px 8px; font-size: .8rem; font-weight: 650; }
+.question-state.pending { color: #875416; background: #faefdb; }
+.deck-pagination { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .88rem; }
+.deck-pagination button { display: grid; place-items: center; padding: 0; width: 36px; min-height: 36px; }
+@media (max-width: 700px) {
+  .question-reader-header { flex-wrap: wrap; }
+  .deck-pagination button { width: 44px; min-height: 44px; }
+}
